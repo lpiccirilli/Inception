@@ -1,0 +1,23 @@
+server {
+
+	listen 443 ssl default_server;
+	listen [::]:443 ssl default_server;
+
+	root /var/www/html;
+
+	ssl_certificate /etc/nginx/certs/fullchain.pem;
+	ssl_certificate_key /etc/nginx/certs/privkey.pem;
+	ssl_protocols TLSv1.2 TLSv1.3;
+	index index.php index.html index.htm index.nginx-debian.html;
+
+	server_name lpicciri.42.fr;
+
+	location / {
+		try_files $uri $uri/ =404;
+	}
+
+    location ~ \.php$ {
+        include snippets/fastcgi-php.conf;
+        fastcgi_pass wp-php:9000;
+    }
+}
